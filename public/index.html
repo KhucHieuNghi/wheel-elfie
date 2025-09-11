@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Wheel</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .wheel-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .wheel-wrapper {
+            position: relative;
+            width: 450px;
+            height: 450px;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            outline: 12px solid #ffffff;
+            position: relative;
+            transition: transform 4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.4), 0 0 80px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .wheel.spinning {
+            transition: transform 4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* SVG-based sections - no additional CSS needed */
+
+        .arrow {
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 12px solid #ffffff;
+            z-index: 1;
+        }
+
+        .spin-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ff4757, #ff3742);
+            border: 4px solid #ffffff;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            z-index: 15;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .spin-button:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .spin-button:active {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+
+        .spin-button:disabled {
+            background: linear-gradient(145deg, #95a5a6, #7f8c8d);
+            cursor: not-allowed;
+            transform: translate(-50%, -50%);
+        }
+
+        .result {
+            text-align: center;
+            color: white;
+            font-size: 28px;
+            font-weight: 600;
+            min-height: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 30px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .config-section {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .config-section h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .config-section textarea {
+            width: 220px;
+            height: 120px;
+            margin-bottom: 15px;
+            border: 2px solid #e0e6ed;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .config-section textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .config-section button {
+            background: linear-gradient(145deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .config-section button:hover {
+            background: linear-gradient(145deg, #2980b9, #21618c);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="config-section">
+        <h3>Configure Sections</h3>
+        <textarea id="sectionsInput" placeholder="Enter sections, one per line:\nTag A\nTag B\nTag C">Tag A
+Tag B
+Tag C
+Tag D
+Tag E
+Tag F</textarea>
+        <br>
+        <button onclick="updateWheel()">Update Wheel</button>
+    </div>
+
+    <div class="wheel-container">
+        <div class="wheel-wrapper">
+            <div class="wheel" id="wheel">
+                <!-- Sections will be generated here -->
+            </div>
+            <button class="spin-button" id="spinButton" onclick="spinWheel()">
+                <div class="arrow"></div>
+                SPIN
+            </button>
+        </div>
+        <div class="result" id="result">Click SPIN to start!</div>
+    </div>
+
+    <script>
+        let pieces = ['Tag A', 'Tag B', 'Tag C', 'Tag D', 'Tag E', 'Tag F'];
+        let isSpinning = false;
+        let currentRotation = 0;
+
+        function updateWheel() {
+            const input = document.getElementById('sectionsInput').value.trim();
+            if (input) {
+                pieces = input.split('\n').filter(piece => piece.trim() !== '');
+                generateWheel();
+                document.getElementById('result').textContent = 'Click SPIN to start!';
+            }
+        }
+
+        function generateWheel() {
+            const wheel = document.getElementById('wheel');
+            wheel.innerHTML = '';
+            
+            // Two-color palette for wheel sections (grey and white)
+            const getColor = (index) => {
+                // Even indexed elements (0, 2, 4...) are grey
+                // Odd indexed elements (1, 3, 5...) are white
+                return index % 2 === 0 ? '#808080' : '#FFFFFF';
+            };
+            
+            const sectionAngle = 360 / pieces.length;
+            const radius = 225; // Half of wheel size (450px)
+            const centerX = radius;
+            const centerY = radius;
+            
+            // Create SVG for proper sectors
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('width', '450');
+            svg.setAttribute('height', '450');
+            svg.style.position = 'absolute';
+            svg.style.top = '0';
+            svg.style.left = '0';
+            
+            pieces.forEach((piece, index) => {
+                // Calculate angles
+                const startAngle = (index * sectionAngle) - 90; // Start from top
+                const endAngle = ((index + 1) * sectionAngle) - 90;
+                
+                // Convert to radians
+                const startRad = (startAngle * Math.PI) / 180;
+                const endRad = (endAngle * Math.PI) / 180;
+                
+                // Calculate arc points
+                const x1 = centerX + radius * Math.cos(startRad);
+                const y1 = centerY + radius * Math.sin(startRad);
+                const x2 = centerX + radius * Math.cos(endRad);
+                const y2 = centerY + radius * Math.sin(endRad);
+                
+                // Create path for sector
+                const largeArcFlag = sectionAngle > 180 ? 1 : 0;
+                const pathData = [
+                    `M ${centerX} ${centerY}`,
+                    `L ${x1} ${y1}`,
+                    `A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2}`,
+                    'Z'
+                ].join(' ');
+                
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', pathData);
+                path.setAttribute('fill', getColor(index));
+                path.setAttribute('stroke', 'rgba(255, 255, 255, 0.3)');
+                path.setAttribute('stroke-width', '1');
+
+                svg.appendChild(path);
+
+                // Add text
+                const textAngle = startAngle + (sectionAngle / 2);
+                const textRadius = radius * 0.7;
+                const textX = centerX + textRadius * Math.cos((textAngle * Math.PI) / 180);
+                const textY = centerY + textRadius * Math.sin((textAngle * Math.PI) / 180);
+
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', textX);
+                text.setAttribute('y', textY);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('dominant-baseline', 'middle');
+                text.setAttribute('fill', index % 2 === 0 ? 'white' : 'black');
+                text.setAttribute('font-family', 'Poppins, sans-serif');
+                text.setAttribute('font-weight', '600');
+                text.setAttribute('font-size', '16');
+                // Add shadow only for white text on grey background
+                if (index % 2 === 0) {
+                    text.setAttribute('text-shadow', '1px 1px 2px rgba(0, 0, 0, 0.5)');
+                    text.style.filter = 'drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.5))';
+                }
+                
+                // Rotate text for readability
+                if (pieces.length > 2) {
+                    text.setAttribute('transform', `rotate(${textAngle + 90}, ${textX}, ${textY})`);
+                }
+                
+                text.textContent = piece;
+                svg.appendChild(text);
+            });
+            
+            wheel.appendChild(svg);
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            
+            isSpinning = true;
+            const spinButton = document.getElementById('spinButton');
+            const wheel = document.getElementById('wheel');
+            const result = document.getElementById('result');
+            
+            spinButton.disabled = true;
+            result.textContent = 'Spinning...';
+            
+            // Generate random spin (3-6 full rotations + random angle)
+            const minSpins = 3;
+            const maxSpins = 6;
+            const spins = Math.random() * (maxSpins - minSpins) + minSpins;
+            const finalAngle = Math.random() * 360;
+            const totalRotation = (spins * 360) + finalAngle;
+            
+            currentRotation += totalRotation;
+            wheel.style.transform = `rotate(${currentRotation}deg)`;
+            
+            // Calculate winning section
+            // The arrow points up (0 degrees), sections start at -90 degrees
+            setTimeout(() => {
+                const normalizedAngle = (360 - (currentRotation % 360)) % 360;
+                const sectionAngle = 360 / pieces.length;
+                const winningIndex = Math.floor(normalizedAngle / sectionAngle);
+                const winningSection = pieces[winningIndex];
+                
+                result.textContent = `Winner: ${winningSection}!`;
+                spinButton.disabled = false;
+                isSpinning = false;
+            }, 4000); // Match the CSS transition duration
+        }
+
+        // Initialize the wheel on page load
+        generateWheel();
+    </script>
+</body>
+</html>
