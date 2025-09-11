@@ -21,3 +21,8 @@ Plan
 2. Design a user interface for a wheel component that matches the visual style and functionality of this reference design. Ensure the UI includes all necessary interactive elements while maintaining consistent aesthetics.
 
 3. The layout appears visually appealing, but encounters issues when configuring with 3 items, 2 items, or 1 item - causing layout breaks or missing elements. Ensure the design maintains structural integrity across all item quantity variations.
+
+
+4. requirement
+- the file index.html this is the main file
+- want to convert the web app using vuejs

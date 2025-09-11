@@ -51,16 +51,15 @@
 
         .arrow {
             position: absolute;
-            top: -20px;
+            top: 5px;
             left: 50%;
             transform: translateX(-50%);
             width: 0;
             height: 0;
-            border-left: 20px solid transparent;
-            border-right: 20px solid transparent;
-            border-top: 35px solid #ffffff;
-            z-index: 10;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 12px solid #ffffff;
+            z-index: 1;
         }
 
         .spin-button {
@@ -68,6 +67,10 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
             width: 100px;
             height: 100px;
             border-radius: 50%;
@@ -185,11 +188,13 @@ Tag F</textarea>
 
     <div class="wheel-container">
         <div class="wheel-wrapper">
-            <div class="arrow"></div>
             <div class="wheel" id="wheel">
                 <!-- Sections will be generated here -->
             </div>
-            <button class="spin-button" id="spinButton" onclick="spinWheel()">SPIN</button>
+            <button class="spin-button" id="spinButton" onclick="spinWheel()">
+                <div class="arrow"></div>
+                SPIN
+            </button>
         </div>
         <div class="result" id="result">Click SPIN to start!</div>
     </div>
@@ -325,9 +330,9 @@ Tag F</textarea>
             wheel.style.transform = `rotate(${currentRotation}deg)`;
             
             // Calculate winning section
-            // The arrow points up (90 degrees), so we need to account for that
+            // The arrow points up (0 degrees), sections start at -90 degrees
             setTimeout(() => {
-                const normalizedAngle = (360 - (currentRotation % 360) + 90) % 360;
+                const normalizedAngle = (360 - (currentRotation % 360)) % 360;
                 const sectionAngle = 360 / pieces.length;
                 const winningIndex = Math.floor(normalizedAngle / sectionAngle);
                 const winningSection = pieces[winningIndex];

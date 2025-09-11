@@ -3,7 +3,7 @@
 
 # Get repository root
 get_repo_root() {
-    git rev-parse --show-toplevel
+    echo "/Users/nghi.khuc/Documents/pros/temp/whell/wheel"
 }
 
 # Get current branch
