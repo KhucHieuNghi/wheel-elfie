@@ -14,7 +14,7 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, #ff0283 0%, #ff0283 100%);
             font-family: 'Poppins', sans-serif;
         }
 
@@ -103,53 +103,65 @@
         }
 
         .result {
-            text-align: center;
-            color: white;
-            font-size: 28px;
-            font-weight: 600;
-            min-height: 40px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-            background: rgba(255, 255, 255, 0.1);
-            padding: 15px 30px;
-            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.15);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 25px 40px;
+            font-size: 24px;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+            min-width: 300px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
         }
 
         .config-section {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            background: rgba(255, 255, 255, 0.95);
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            min-width: 280px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
         }
 
         .config-section h3 {
-            margin-top: 0;
-            color: #2c3e50;
-            font-weight: 600;
+            margin: 0 0 15px 0;
             font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
         }
 
         .config-section textarea {
-            width: 220px;
+            width: -webkit-fill-available;
             height: 120px;
-            margin-bottom: 15px;
-            border: 2px solid #e0e6ed;
-            border-radius: 8px;
             padding: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
             font-family: 'Poppins', sans-serif;
             font-size: 14px;
             resize: vertical;
-            transition: border-color 0.3s ease;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
         }
 
         .config-section textarea:focus {
             outline: none;
-            border-color: #3498db;
+            border-color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .config-section textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
         }
 
         .config-section button {
@@ -171,9 +183,34 @@
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
         }
+
+        .logo-section {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            display: block;
+        }
     </style>
 </head>
 <body>
+    <div class="logo-section">
+        <img 
+            src="https://cdn.prod.website-files.com/63f08708b2643759c43b57bc/63f08708b26437300d3b5889_icon_elfie_coin-p-500.png" 
+            alt="Elfie Coin Logo" 
+            class="logo"
+        />
+    </div>
     <div class="config-section">
         <h3>Configure Sections</h3>
         <textarea id="sectionsInput" placeholder="Enter sections, one per line:\nTag A\nTag B\nTag C">Tag A

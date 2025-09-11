@@ -10,8 +10,27 @@ Requirements:
 - There should be a button at the center of the wheel
 - When user clicks, the wheel will spin randomly and stop
 - At the button position, there is an arrow pointing up at 90 degrees to show which section the user landed on
-Plan
-- Use HTML, CSS and JS
+Plan:
+- Built as an interactive spinning wheel game using HTML, CSS, and vanilla JavaScript
+- Uses a minimalist two-color alternating scheme (grey and white sections)
+- Employs SVG-based rendering for precise geometric control and scalability
+Key Technical:
+- Mathematical Foundation : Calculates section angles, positioning, and rotations using trigonometric functions
+- Visual Design : Implements dynamic text positioning with appropriate contrast colors and shadows
+- Spin Mechanics : Generates random spins with realistic physics simulation and determines winners based on arrow position
+- User Interface : Features responsive design with smooth animations and accessibility considerations
+Architecture Decisions:
+- Chose SVG over Canvas for better scalability and CSS styling capabilities
+- Implemented a two-color scheme for professional appearance and readability
+- Positioned sections starting from the top (12 o'clock) for intuitive user experience
+Key Features:
+- Dynamic configuration allowing users to add/remove sections
+- Smooth animations with professional easing effects
+- High contrast design for accessibility
+Brand
+- Main color #ff0283
+- Logo: https://cdn.prod.website-files.com/63f08708b2643759c43b57bc/63f08708b26437300d3b5889_icon_elfie_coin-p-500.png
+
 
 
 2.
